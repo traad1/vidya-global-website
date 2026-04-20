@@ -372,67 +372,105 @@
     .tag-gold   { border: 1px solid rgba(201,144,57,.4); color: var(--gold); background: rgba(201,144,57,.1); }
     .tag-burg   { border: 1px solid rgba(87,24,25,.5); color: #e08a8b; background: rgba(87,24,25,.3); }
 
-    /* ─── TRADE DESK ─────────────────────────────────────── */
-    #trade {
+    /* ─── TEAM ───────────────────────────────────────────── */
+    #team {
       background: var(--white);
       padding: 7rem 0;
     }
-    #trade .eyebrow { color: var(--gold-dark); margin-bottom: 1rem; }
-    #trade h2 { color: var(--green); margin-bottom: 1rem; }
-    #trade .subtitle { color: #666; max-width: 500px; margin-bottom: 4rem; font-size: 0.95rem; }
+    #team .eyebrow { color: var(--gold-dark); margin-bottom: 1rem; }
+    #team h2 { color: var(--green); margin-bottom: 1rem; }
+    #team .subtitle { color: #666; max-width: 540px; margin-bottom: 4rem; font-size: 0.95rem; }
 
-    .trade-grid {
+    .team-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 2px;
-      margin-top: 1rem;
     }
-    .trade-card {
-      padding: 3rem 2.5rem;
+    .team-card {
       background: var(--cream);
-      position: relative;
-      overflow: hidden;
-      transition: background 0.3s;
-    }
-    .trade-card::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 3px;
-      background: var(--gold);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.4s var(--ease);
-    }
-    .trade-card:hover { background: var(--beige); }
-    .trade-card:hover::after { transform: scaleX(1); }
-    .trade-card .icon {
-      width: 44px; height: 44px;
-      margin-bottom: 2rem;
-      color: var(--green);
-    }
-    .trade-card h3 { color: var(--green); margin-bottom: 1rem; }
-    .trade-card p { color: #555; font-size: 0.9rem; line-height: 1.75; margin-bottom: 1.5rem; }
-    .trade-card ul {
-      list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      overflow: hidden;
+      transition: box-shadow 0.3s var(--ease);
+      cursor: default;
     }
-    .trade-card ul li {
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--green-deep);
-      padding-left: 1rem;
+    .team-card:hover { box-shadow: 0 12px 40px rgba(20,49,35,.12); }
+    .team-photo {
+      aspect-ratio: 3/4;
+      background: var(--beige);
+      overflow: hidden;
       position: relative;
+      flex-shrink: 0;
     }
-    .trade-card ul li::before {
-      content: '—';
+    .team-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.6s var(--ease);
+    }
+    .team-card:hover .team-photo img { transform: scale(1.04); }
+    /* Placeholder shown when no photo is set */
+    .team-photo .placeholder {
       position: absolute;
-      left: 0;
-      color: var(--gold-dark);
-      font-size: 0.7rem;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      background: linear-gradient(160deg, var(--beige) 0%, var(--cream) 100%);
     }
+    .team-photo .placeholder svg {
+      width: 56px; height: 56px;
+      color: rgba(20,49,35,.2);
+    }
+    .team-photo .placeholder span {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(20,49,35,.3);
+    }
+    .team-info {
+      padding: 1.5rem 1.75rem 2rem;
+      border-top: 3px solid var(--gold);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .team-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 0.2rem;
+      letter-spacing: 0.01em;
+    }
+    .team-role {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 0.9rem;
+    }
+    .team-bio {
+      font-size: 0.82rem;
+      color: #666;
+      line-height: 1.7;
+      flex: 1;
+    }
+    .team-location {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(20,49,35,.4);
+    }
+    .team-location svg { width: 11px; height: 11px; flex-shrink: 0; }
 
     /* ─── STATS ──────────────────────────────────────────── */
     #stats {
@@ -739,7 +777,7 @@
     /* ─── RESPONSIVE ─────────────────────────────────────── */
     @media (max-width: 1024px) {
       .pillars-grid      { grid-template-columns: repeat(2, 1fr); }
-      .trade-grid        { grid-template-columns: repeat(2, 1fr); }
+      .team-grid         { grid-template-columns: repeat(2, 1fr); }
       .stats-grid        { grid-template-columns: repeat(2, 1fr); }
       .offices-grid      { grid-template-columns: repeat(2, 1fr); }
       .footer-top        { grid-template-columns: 1fr 1fr; }
@@ -751,7 +789,7 @@
       .hamburger { display: flex; }
       #nav ul.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--green); padding: 2rem; gap: 1.5rem; }
       .pillars-grid      { grid-template-columns: 1fr; }
-      .trade-grid        { grid-template-columns: 1fr; }
+      .team-grid         { grid-template-columns: 1fr; }
       .stats-grid        { grid-template-columns: repeat(2, 1fr); }
       .offices-grid      { grid-template-columns: 1fr; }
       .gallery-masonry   { columns: 2; }
@@ -778,7 +816,7 @@
     <ul>
       <li><a href="#pillars">Approach</a></li>
       <li><a href="#origins">Origins</a></li>
-      <li><a href="#trade">Trading Desk</a></li>
+      <li><a href="#team">Team</a></li>
       <li><a href="#faces">Faces of Coffee</a></li>
       <li><a href="#about">About</a></li>
       <li class="cta"><a href="#contact">Get in Touch</a></li>
@@ -970,60 +1008,186 @@
     </div>
   </section>
 
-  <!-- ─── TRADE DESK ────────────────────────────────────────── -->
-  <section id="trade">
+  <!-- ─── TEAM ─────────────────────────────────────────────── -->
+  <section id="team">
     <div class="container">
-      <p class="eyebrow fade-up">Trading Desk</p>
-      <h2 class="fade-up">Full-spectrum green coffee trading</h2>
-      <p class="subtitle fade-up">From pre-harvest forward contracting to spot availability, we structure positions that work for our counterparties on both sides of the trade.</p>
-      <div class="trade-grid">
-        <div class="trade-card fade-up">
-          <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
-            <rect x="6" y="12" width="36" height="28" rx="2"/>
-            <path d="M16 12V8a2 2 0 012-2h12a2 2 0 012 2v4"/>
-            <path d="M24 24v8M20 28l4 4 4-4"/>
-          </svg>
-          <h3>Physical Trading</h3>
-          <p>Spot and forward contracts for green coffee across all major origins. We handle the full trade chain — contracting, logistics, documentation and financing.</p>
-          <ul>
-            <li>FOB, CIF, CFR, DDP incoterms</li>
-            <li>Origin and destination quality protocols</li>
-            <li>Bills of Lading &amp; shipping documentation</li>
-            <li>Warehouse management at major US ports</li>
-            <li>Certified and conventional lots</li>
-          </ul>
+      <p class="eyebrow fade-up">Our Team</p>
+      <h2 class="fade-up">The people behind the trade</h2>
+      <p class="subtitle fade-up">Our team spans four continents and brings together decades of experience in green coffee trading, logistics, quality and origin relationships.</p>
+
+      <div class="team-grid">
+
+        <!-- Card 1 -->
+        <div class="team-card fade-up">
+          <div class="team-photo">
+            <div class="placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              <span>Add Photo</span>
+            </div>
+          </div>
+          <div class="team-info">
+            <div class="team-name">Name Surname</div>
+            <div class="team-role">Role / Title</div>
+            <p class="team-bio">Short biography — background, experience, what they bring to the team. 2–3 sentences works best here.</p>
+            <div class="team-location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              London
+            </div>
+          </div>
         </div>
-        <div class="trade-card fade-up">
-          <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
-            <polyline points="6,36 16,24 24,30 36,14 42,20"/>
-            <path d="M36 8h6v6"/>
-          </svg>
-          <h3>Risk Management</h3>
-          <p>Futures execution on ICE and structured pricing options to protect both buyers and sellers from volatility in the C-Market and Robusta differentials.</p>
-          <ul>
-            <li>ICE &amp; LIFFE futures execution</li>
-            <li>Fixed, floating and EFP pricing</li>
-            <li>Price-to-be-fixed contracts</li>
-            <li>Differential hedging strategies</li>
-            <li>Market advisory for roasters</li>
-          </ul>
+
+        <!-- Card 2 -->
+        <div class="team-card fade-up">
+          <div class="team-photo">
+            <div class="placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              <span>Add Photo</span>
+            </div>
+          </div>
+          <div class="team-info">
+            <div class="team-name">Name Surname</div>
+            <div class="team-role">Role / Title</div>
+            <p class="team-bio">Short biography — background, experience, what they bring to the team. 2–3 sentences works best here.</p>
+            <div class="team-location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              London
+            </div>
+          </div>
         </div>
-        <div class="trade-card fade-up">
-          <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
-            <circle cx="24" cy="24" r="18"/>
-            <path d="M24 14v4M24 30v4M16 24h4M28 24h4"/>
-            <circle cx="24" cy="24" r="4"/>
-          </svg>
-          <h3>Trade Finance</h3>
-          <p>Structured financing solutions bridging origin purchase through destination receipt. We work with banking partners to provide flexible payment terms across the supply chain.</p>
-          <ul>
-            <li>Pre-export finance at origin</li>
-            <li>Letter of credit facilitation</li>
-            <li>Open account for established counterparties</li>
-            <li>Inventory financing at destination</li>
-            <li>Currency risk management</li>
-          </ul>
+
+        <!-- Card 3 -->
+        <div class="team-card fade-up">
+          <div class="team-photo">
+            <div class="placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              <span>Add Photo</span>
+            </div>
+          </div>
+          <div class="team-info">
+            <div class="team-name">Name Surname</div>
+            <div class="team-role">Role / Title</div>
+            <p class="team-bio">Short biography — background, experience, what they bring to the team. 2–3 sentences works best here.</p>
+            <div class="team-location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              Miami
+            </div>
+          </div>
         </div>
+
+        <!-- Card 4 -->
+        <div class="team-card fade-up">
+          <div class="team-photo">
+            <div class="placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              <span>Add Photo</span>
+            </div>
+          </div>
+          <div class="team-info">
+            <div class="team-name">Name Surname</div>
+            <div class="team-role">Role / Title</div>
+            <p class="team-bio">Short biography — background, experience, what they bring to the team. 2–3 sentences works best here.</p>
+            <div class="team-location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              Miami
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="team-card fade-up">
+          <div class="team-photo">
+            <div class="placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              <span>Add Photo</span>
+            </div>
+          </div>
+          <div class="team-info">
+            <div class="team-name">Name Surname</div>
+            <div class="team-role">Role / Title</div>
+            <p class="team-bio">Short biography — background, experience, what they bring to the team. 2–3 sentences works best here.</p>
+            <div class="team-location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              Addis Ababa
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="team-card fade-up">
+          <div class="team-photo">
+            <div class="placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              <span>Add Photo</span>
+            </div>
+          </div>
+          <div class="team-info">
+            <div class="team-name">Name Surname</div>
+            <div class="team-role">Role / Title</div>
+            <p class="team-bio">Short biography — background, experience, what they bring to the team. 2–3 sentences works best here.</p>
+            <div class="team-location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              Addis Ababa
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="team-card fade-up">
+          <div class="team-photo">
+            <div class="placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              <span>Add Photo</span>
+            </div>
+          </div>
+          <div class="team-info">
+            <div class="team-name">Name Surname</div>
+            <div class="team-role">Role / Title</div>
+            <p class="team-bio">Short biography — background, experience, what they bring to the team. 2–3 sentences works best here.</p>
+            <div class="team-location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              Ho Chi Minh City
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="team-card fade-up">
+          <div class="team-photo">
+            <div class="placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              <span>Add Photo</span>
+            </div>
+          </div>
+          <div class="team-info">
+            <div class="team-name">Name Surname</div>
+            <div class="team-role">Role / Title</div>
+            <p class="team-bio">Short biography — background, experience, what they bring to the team. 2–3 sentences works best here.</p>
+            <div class="team-location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              Ho Chi Minh City
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 9 -->
+        <div class="team-card fade-up">
+          <div class="team-photo">
+            <div class="placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              <span>Add Photo</span>
+            </div>
+          </div>
+          <div class="team-info">
+            <div class="team-name">Name Surname</div>
+            <div class="team-role">Role / Title</div>
+            <p class="team-bio">Short biography — background, experience, what they bring to the team. 2–3 sentences works best here.</p>
+            <div class="team-location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              London
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -1260,10 +1424,10 @@
         <div class="footer-col">
           <h4>Trading</h4>
           <ul>
-            <li><a href="#trade">Physical Trading</a></li>
-            <li><a href="#trade">Risk Management</a></li>
-            <li><a href="#trade">Trade Finance</a></li>
+            <li><a href="#team">Our Team</a></li>
             <li><a href="#origins">Origins</a></li>
+            <li><a href="#faces">Faces of Coffee</a></li>
+            <li><a href="#about">About</a></li>
           </ul>
         </div>
         <div class="footer-col">
