@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vidya Global — Coffee Commodity Trading</title>
+  <meta name="description" content="Vidya Global is a global green coffee commodity trader connecting producing origins to consuming markets with precision, transparency and deep origin relationships." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,900;1,300;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────── */
+    :root {
+      --green:      #143123;
+      --green-deep: #16261D;
+      --burgundy:   #571819;
+      --burg-deep:  #3B1213;
+      --gold:       #C99039;
+      --gold-dark:  #B27A21;
+      --cream:      #ECE2CB;
+      --beige:      #E0CCAE;
+      --white:      #FAFAF7;
+      --font-sans:  'Montserrat', sans-serif;
+      --ease:       cubic-bezier(.25,.46,.45,.94);
+    }
+
+    /* ─── RESET ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: var(--font-sans); background: var(--white); color: var(--green); overflow-x: hidden; }
+    img  { display: block; width: 100%; height: 100%; object-fit: cover; }
+    a    { color: inherit; text-decoration: none; }
+
+    /* ─── TYPOGRAPHY ─────────────────────────────────────── */
+    .logo-mark {
+      font-family: var(--font-sans);
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+    .logo-mark span {
+      font-weight: 300;
+      font-size: 0.62em;
+      letter-spacing: 0.35em;
+      display: block;
+      margin-top: 2px;
+    }
+    h1, h2, h3, h4 { font-family: var(--font-sans); font-weight: 700; line-height: 1.1; }
+    h1 { font-size: clamp(2.6rem, 6vw, 5.5rem); font-weight: 900; letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.8rem, 3.5vw, 3rem); font-weight: 700; letter-spacing: -0.01em; }
+    h3 { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    p  { font-size: 1rem; line-height: 1.75; color: inherit; font-weight: 400; }
+    .caption { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+    .eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+
+    /* ─── UTILITY ────────────────────────────────────────── */
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+    .sr-only    { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+    /* ─── NAVIGATION ─────────────────────────────────────── */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 900;
+      padding: 1.5rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s var(--ease), padding 0.4s var(--ease), box-shadow 0.4s var(--ease);
+    }
+    #nav.scrolled {
+      background: var(--green);
+      padding: 1rem 2.5rem;
+      box-shadow: 0 2px 30px rgba(0,0,0,.25);
+    }
+    #nav .logo-mark { color: var(--cream); }
+    #nav .logo-mark span { color: var(--gold); }
+
+    #nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    #nav ul li a {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cream);
+      opacity: 0.8;
+      transition: opacity 0.2s;
+      position: relative;
+    }
+    #nav ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.25s var(--ease);
+    }
+    #nav ul li a:hover { opacity: 1; }
+    #nav ul li a:hover::after { transform: scaleX(1); }
+    #nav ul li.cta a {
+      padding: 0.55rem 1.4rem;
+      border: 1px solid var(--gold);
+      border-radius: 2px;
+      color: var(--gold);
+      opacity: 1;
+      transition: background 0.2s, color 0.2s;
+    }
+    #nav ul li.cta a:hover { background: var(--gold); color: var(--green); }
+    #nav ul li.cta a::after { display: none; }
+
+    /* Mobile hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 26px; height: 2px; background: var(--cream); transition: all 0.3s; }
+
+    /* ─── HERO ───────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    #hero .bg {
+      position: absolute;
+      inset: 0;
+      background: var(--green-deep);
+    }
+    #hero .bg img {
+      opacity: 0.55;
+      object-position: center 60%;
+      transition: transform 8s var(--ease);
+    }
+    #hero .bg img.loaded { transform: scale(1.04); }
+    #hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(20,49,35,0.15) 0%,
+        rgba(20,49,35,0.0) 40%,
+        rgba(20,49,35,0.75) 80%,
+        rgba(20,49,35,0.95) 100%
+      );
+    }
+    #hero .content {
+      position: relative;
+      z-index: 2;
+      padding: 0 2.5rem 5rem;
+      max-width: 900px;
+    }
+    #hero .eyebrow { color: var(--gold); margin-bottom: 1.2rem; }
+    #hero h1 { color: var(--cream); margin-bottom: 1.5rem; }
+    #hero h1 em { color: var(--gold); font-style: normal; }
+    #hero p.lead {
+      color: rgba(236,226,203,.75);
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      font-weight: 300;
+      max-width: 580px;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+      border: none;
+    }
+    .btn-gold { background: var(--gold); color: var(--green); }
+    .btn-gold:hover { background: var(--gold-dark); transform: translateY(-1px); box-shadow: 0 8px 30px rgba(201,144,57,.4); }
+    .btn-outline { background: transparent; color: var(--cream); border: 1px solid rgba(236,226,203,.4); }
+    .btn-outline:hover { border-color: var(--cream); }
+    .btn svg { width: 14px; height: 14px; transition: transform 0.2s; }
+    .btn:hover svg { transform: translateX(3px); }
+    #hero .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* Hero scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 2.5rem;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(236,226,203,.5);
+    }
+    .scroll-hint span { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; writing-mode: vertical-rl; }
+    .scroll-hint .line {
+      width: 1px;
+      height: 40px;
+      background: rgba(236,226,203,.3);
+      position: relative;
+      overflow: hidden;
+    }
+    .scroll-hint .line::after {
+      content: '';
+      position: absolute;
+      top: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--gold);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+    @keyframes scrollLine { to { top: 200%; } }
+
+    /* ─── TICKER ─────────────────────────────────────────── */
+    #ticker {
+      background: var(--burgundy);
+      padding: 0.85rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ticker-track {
+      display: inline-flex;
+      animation: ticker 28s linear infinite;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .ticker-item {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(236,226,203,.7);
+      padding: 0 3rem;
+    }
+    .ticker-item span { color: var(--gold); margin-right: 1rem; }
+
+    /* ─── PILLARS ────────────────────────────────────────── */
+    #pillars {
+      background: var(--cream);
+      padding: 7rem 0;
+    }
+    #pillars .header {
+      margin-bottom: 4rem;
+    }
+    #pillars .eyebrow { color: var(--burgundy); margin-bottom: 1rem; }
+    #pillars h2 { color: var(--green); max-width: 520px; }
+    #pillars .subtitle {
+      margin-top: 1rem;
+      color: #555;
+      max-width: 480px;
+      font-weight: 400;
+      font-size: 0.95rem;
+    }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      margin-top: 3rem;
+    }
+    .pillar {
+      background: var(--green);
+      padding: 2.5rem 2rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s var(--ease);
+    }
+    .pillar:hover { background: var(--green-deep); }
+    .pillar::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 0;
+      background: var(--gold);
+      transition: height 0.4s var(--ease);
+    }
+    .pillar:hover::before { height: 100%; }
+    .pillar .num {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      margin-bottom: 2rem;
+    }
+    .pillar h3 { color: var(--cream); margin-bottom: 1rem; font-size: 1rem; }
+    .pillar p { color: rgba(236,226,203,.65); font-size: 0.88rem; line-height: 1.7; }
+
+    /* ─── ORIGINS ────────────────────────────────────────── */
+    #origins {
+      background: var(--green-deep);
+      padding: 7rem 0;
+      overflow: hidden;
+    }
+    #origins .eyebrow { color: var(--gold); margin-bottom: 1rem; }
+    #origins h2 { color: var(--cream); margin-bottom: 1rem; }
+    #origins .subtitle { color: rgba(236,226,203,.55); font-weight: 300; max-width: 500px; margin-bottom: 3.5rem; font-size: 0.95rem; }
+
+    .origins-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .origins-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 4px;
+    }
+    .orig-img { position: relative; overflow: hidden; }
+    .orig-img img { transition: transform 0.6s var(--ease); }
+    .orig-img:hover img { transform: scale(1.05); }
+    .orig-img .label {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 0.75rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cream);
+      background: rgba(20,49,35,.75);
+      padding: 0.3rem 0.6rem;
+      backdrop-filter: blur(4px);
+    }
+    .orig-img:first-child {
+      grid-column: 1 / 3;
+      aspect-ratio: 16/8;
+    }
+    .orig-img:not(:first-child) { aspect-ratio: 4/3; }
+
+    .origins-list { padding-top: 0.5rem; }
+    .origin-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid rgba(236,226,203,.1);
+      opacity: 0;
+      transform: translateX(20px);
+      transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+    }
+    .origin-row.visible { opacity: 1; transform: translateX(0); }
+    .origin-row:first-child { border-top: 1px solid rgba(236,226,203,.1); }
+    .origin-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--cream);
+      letter-spacing: 0.06em;
+    }
+    .origin-tags { display: flex; gap: 0.4rem; }
+    .tag {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 1px;
+    }
+    .tag-green  { border: 1px solid rgba(20,49,35,.6); color: #6baa88; background: rgba(20,49,35,.4); }
+    .tag-gold   { border: 1px solid rgba(201,144,57,.4); color: var(--gold); background: rgba(201,144,57,.1); }
+    .tag-burg   { border: 1px solid rgba(87,24,25,.5); color: #e08a8b; background: rgba(87,24,25,.3); }
+
+    /* ─── TRADE DESK ─────────────────────────────────────── */
+    #trade {
+      background: var(--white);
+      padding: 7rem 0;
+    }
+    #trade .eyebrow { color: var(--gold-dark); margin-bottom: 1rem; }
+    #trade h2 { color: var(--green); margin-bottom: 1rem; }
+    #trade .subtitle { color: #666; max-width: 500px; margin-bottom: 4rem; font-size: 0.95rem; }
+
+    .trade-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 1rem;
+    }
+    .trade-card {
+      padding: 3rem 2.5rem;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+    .trade-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s var(--ease);
+    }
+    .trade-card:hover { background: var(--beige); }
+    .trade-card:hover::after { transform: scaleX(1); }
+    .trade-card .icon {
+      width: 44px; height: 44px;
+      margin-bottom: 2rem;
+      color: var(--green);
+    }
+    .trade-card h3 { color: var(--green); margin-bottom: 1rem; }
+    .trade-card p { color: #555; font-size: 0.9rem; line-height: 1.75; margin-bottom: 1.5rem; }
+    .trade-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .trade-card ul li {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--green-deep);
+      padding-left: 1rem;
+      position: relative;
+    }
+    .trade-card ul li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--gold-dark);
+      font-size: 0.7rem;
+    }
+
+    /* ─── STATS ──────────────────────────────────────────── */
+    #stats {
+      background: var(--green);
+      padding: 5rem 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .stat-item {
+      padding: 2.5rem 2rem;
+      border-right: 1px solid rgba(236,226,203,.1);
+      text-align: center;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-size: clamp(2.2rem, 4vw, 3.8rem);
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: -0.02em;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(236,226,203,.55);
+    }
+
+    /* ─── FACES GALLERY ──────────────────────────────────── */
+    #faces {
+      background: var(--cream);
+      padding: 7rem 0;
+    }
+    #faces .eyebrow { color: var(--burgundy); margin-bottom: 1rem; }
+    #faces h2 { color: var(--green); margin-bottom: 1rem; }
+    #faces .subtitle { color: #666; max-width: 500px; margin-bottom: 3rem; font-size: 0.95rem; }
+
+    .gallery-masonry {
+      columns: 3;
+      column-gap: 4px;
+    }
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 4px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .gallery-item img {
+      transition: transform 0.6s var(--ease), filter 0.3s;
+      height: auto;
+    }
+    .gallery-item:hover img { transform: scale(1.04); filter: brightness(0.85); }
+    .gallery-item .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(20,49,35,.8) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem;
+    }
+    .gallery-item:hover .overlay { opacity: 1; }
+    .gallery-item .overlay span {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(16,26,19,.95);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img { max-width: 90vw; max-height: 90vh; object-fit: contain; width: auto; height: auto; }
+    #lightbox .close {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      color: var(--cream);
+      font-size: 2rem;
+      cursor: pointer;
+      line-height: 1;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+    #lightbox .close:hover { opacity: 1; }
+
+    /* ─── ABOUT ──────────────────────────────────────────── */
+    #about {
+      background: var(--green);
+      padding: 7rem 0;
+    }
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    #about .eyebrow { color: var(--gold); margin-bottom: 1rem; }
+    #about h2 { color: var(--cream); margin-bottom: 1.5rem; }
+    #about p { color: rgba(236,226,203,.7); font-size: 0.95rem; line-height: 1.85; margin-bottom: 1rem; }
+    #about .about-img {
+      position: relative;
+      aspect-ratio: 4/5;
+      overflow: hidden;
+    }
+    #about .about-img::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(201,144,57,.3) 0%, transparent 60%);
+      z-index: 1;
+    }
+    .about-quote {
+      margin-top: 2.5rem;
+      padding: 1.5rem 0 1.5rem 1.5rem;
+      border-left: 2px solid var(--gold);
+    }
+    .about-quote blockquote {
+      font-size: 1.1rem;
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(236,226,203,.9);
+      line-height: 1.6;
+    }
+
+    /* ─── OFFICES ────────────────────────────────────────── */
+    #offices {
+      background: var(--white);
+      padding: 7rem 0;
+    }
+    #offices .eyebrow { color: var(--gold-dark); margin-bottom: 1rem; }
+    #offices h2 { color: var(--green); margin-bottom: 3rem; }
+    .offices-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+    .office-card {
+      background: var(--cream);
+      padding: 2.5rem 2rem;
+      position: relative;
+    }
+    .office-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gold);
+    }
+    .office-region {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 0.75rem;
+    }
+    .office-city {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--green);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+    .office-role {
+      font-size: 0.78rem;
+      color: #888;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    /* ─── CONTACT ────────────────────────────────────────── */
+    #contact {
+      background: var(--burgundy);
+      padding: 7rem 0;
+    }
+    #contact .eyebrow { color: var(--gold); margin-bottom: 1rem; }
+    #contact h2 { color: var(--cream); margin-bottom: 1.5rem; }
+    #contact .subtitle { color: rgba(236,226,203,.65); max-width: 480px; margin-bottom: 3rem; font-size: 0.95rem; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .contact-channels { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1rem; }
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .contact-item .role {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(236,226,203,.45);
+    }
+    .contact-item a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--cream);
+      transition: color 0.2s;
+    }
+    .contact-item a:hover { color: var(--gold); }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(236,226,203,.5);
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: rgba(236,226,203,.08);
+      border: 1px solid rgba(236,226,203,.2);
+      border-radius: 2px;
+      padding: 0.8rem 1rem;
+      font-size: 0.9rem;
+      font-family: var(--font-sans);
+      color: var(--cream);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--gold); }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(236,226,203,.3); }
+    .form-group select option { background: var(--burg-deep); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .contact-form .btn-gold { align-self: flex-start; margin-top: 0.5rem; }
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    footer {
+      background: var(--green-deep);
+      padding: 4rem 0 2rem;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(236,226,203,.08);
+      margin-bottom: 2rem;
+    }
+    .footer-brand .logo-mark { color: var(--cream); font-size: 1.2rem; margin-bottom: 1rem; }
+    .footer-brand .logo-mark span { color: var(--gold); }
+    .footer-brand p { font-size: 0.82rem; color: rgba(236,226,203,.45); line-height: 1.7; max-width: 260px; }
+    .footer-col h4 {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .footer-col ul li a { font-size: 0.82rem; color: rgba(236,226,203,.5); transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--cream); }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-bottom p { font-size: 0.72rem; color: rgba(236,226,203,.3); }
+    .footer-bottom .legal { display: flex; gap: 2rem; }
+    .footer-bottom .legal a { font-size: 0.72rem; color: rgba(236,226,203,.3); transition: color 0.2s; }
+    .footer-bottom .legal a:hover { color: rgba(236,226,203,.7); }
+
+    /* ─── SCROLL ANIMATIONS ──────────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up:nth-child(2) { transition-delay: 0.1s; }
+    .fade-up:nth-child(3) { transition-delay: 0.2s; }
+    .fade-up:nth-child(4) { transition-delay: 0.3s; }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .pillars-grid      { grid-template-columns: repeat(2, 1fr); }
+      .trade-grid        { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid        { grid-template-columns: repeat(2, 1fr); }
+      .offices-grid      { grid-template-columns: repeat(2, 1fr); }
+      .footer-top        { grid-template-columns: 1fr 1fr; }
+      .about-layout      { gap: 3rem; }
+      .origins-layout    { grid-template-columns: 1fr; gap: 3rem; }
+    }
+    @media (max-width: 768px) {
+      #nav ul { display: none; }
+      .hamburger { display: flex; }
+      #nav ul.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--green); padding: 2rem; gap: 1.5rem; }
+      .pillars-grid      { grid-template-columns: 1fr; }
+      .trade-grid        { grid-template-columns: 1fr; }
+      .stats-grid        { grid-template-columns: repeat(2, 1fr); }
+      .offices-grid      { grid-template-columns: 1fr; }
+      .gallery-masonry   { columns: 2; }
+      .contact-grid      { grid-template-columns: 1fr; }
+      .about-layout      { grid-template-columns: 1fr; }
+      .form-row          { grid-template-columns: 1fr; }
+      .footer-top        { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom     { flex-direction: column; gap: 1rem; text-align: center; }
+      #hero .content     { padding: 0 1.5rem 4rem; }
+      #nav               { padding: 1.2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAVIGATION ──────────────────────────────────────── -->
+  <nav id="nav" role="navigation" aria-label="Main navigation">
+    <div class="logo-mark">
+      Vidya<span>Global</span>
+    </div>
+    <button class="hamburger" aria-label="Menu" onclick="document.querySelector('#nav ul').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+    <ul>
+      <li><a href="#pillars">Approach</a></li>
+      <li><a href="#origins">Origins</a></li>
+      <li><a href="#trade">Trading Desk</a></li>
+      <li><a href="#faces">Faces of Coffee</a></li>
+      <li><a href="#about">About</a></li>
+      <li class="cta"><a href="#contact">Get in Touch</a></li>
+    </ul>
+  </nav>
+
+  <!-- ─── HERO ────────────────────────────────────────────── -->
+  <section id="hero" aria-label="Hero">
+    <div class="bg">
+      <img src="images/hero-drying.jpg" alt="Coffee drying at origin" id="heroImg" />
+    </div>
+    <div class="content">
+      <p class="eyebrow">Est. 2013 &nbsp;·&nbsp; London &nbsp;·&nbsp; Miami &nbsp;·&nbsp; Addis Ababa &nbsp;·&nbsp; Ho Chi Minh City</p>
+      <h1>Origin to<br/>destination,<br/><em>with precision.</em></h1>
+      <p class="lead">A global green coffee commodity trader connecting producing origins to consuming markets — built on deep relationships, rigorous quality, and transparent execution.</p>
+      <div class="hero-actions">
+        <a href="#trade" class="btn btn-gold">
+          Explore Our Trading Desk
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#origins" class="btn btn-outline">View Origins</a>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="line"></div>
+    </div>
+  </section>
+
+  <!-- ─── TICKER ───────────────────────────────────────────── -->
+  <div id="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-item"><span>●</span> Ethiopia Washed &amp; Natural</span>
+      <span class="ticker-item"><span>●</span> Colombia Excelso</span>
+      <span class="ticker-item"><span>●</span> Brazil Santos NY 2/3</span>
+      <span class="ticker-item"><span>●</span> Guatemala SHB EP</span>
+      <span class="ticker-item"><span>●</span> Vietnam Robusta G1</span>
+      <span class="ticker-item"><span>●</span> Peru FT Organic</span>
+      <span class="ticker-item"><span>●</span> Honduras SHG EP</span>
+      <span class="ticker-item"><span>●</span> Uganda Robusta FAQ</span>
+      <span class="ticker-item"><span>●</span> India Plantation AA</span>
+      <span class="ticker-item"><span>●</span> Mexico Altura MC</span>
+      <!-- duplicate for loop -->
+      <span class="ticker-item"><span>●</span> Ethiopia Washed &amp; Natural</span>
+      <span class="ticker-item"><span>●</span> Colombia Excelso</span>
+      <span class="ticker-item"><span>●</span> Brazil Santos NY 2/3</span>
+      <span class="ticker-item"><span>●</span> Guatemala SHB EP</span>
+      <span class="ticker-item"><span>●</span> Vietnam Robusta G1</span>
+      <span class="ticker-item"><span>●</span> Peru FT Organic</span>
+      <span class="ticker-item"><span>●</span> Honduras SHG EP</span>
+      <span class="ticker-item"><span>●</span> Uganda Robusta FAQ</span>
+      <span class="ticker-item"><span>●</span> India Plantation AA</span>
+      <span class="ticker-item"><span>●</span> Mexico Altura MC</span>
+    </div>
+  </div>
+
+  <!-- ─── PILLARS ──────────────────────────────────────────── -->
+  <section id="pillars">
+    <div class="container">
+      <div class="header fade-up">
+        <p class="eyebrow">Our Approach</p>
+        <h2>Four principles that define how we trade</h2>
+        <p class="subtitle">Every trade we execute reflects a deeper commitment to the people, places and quality that make great coffee possible.</p>
+      </div>
+      <div class="pillars-grid">
+        <div class="pillar fade-up">
+          <p class="num">01</p>
+          <h3>Origin</h3>
+          <p>Direct relationships with exporters, cooperatives and washing stations across producing countries. We travel to origin, we know the people, we understand the season.</p>
+        </div>
+        <div class="pillar fade-up">
+          <p class="num">02</p>
+          <h3>Reach</h3>
+          <p>Global execution capabilities across four continents. From FOB contracting to DDP delivery, our offices in London, Miami, Addis Ababa and Ho Chi Minh City keep positions moving.</p>
+        </div>
+        <div class="pillar fade-up">
+          <p class="num">03</p>
+          <h3>Quality</h3>
+          <p>Rigorous sampling protocols from pre-shipment through arrival. Every lot is cupped, graded and documented. We do not send what we would not buy ourselves.</p>
+        </div>
+        <div class="pillar fade-up">
+          <p class="num">04</p>
+          <h3>Trust</h3>
+          <p>Transparent operations, clear contract terms and no surprises. Our counterparties — from single-origin roasters to multinational manufacturers — come back because we deliver on what we say.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ORIGINS ──────────────────────────────────────────── -->
+  <section id="origins">
+    <div class="container">
+      <div class="origins-layout">
+        <div>
+          <p class="eyebrow fade-up">Where We Source</p>
+          <h2 class="fade-up">10+ origins across 4 continents</h2>
+          <p class="subtitle fade-up">Arabica and Robusta, washed and natural, conventional and certified. Our book spans the full spectrum of origins that feed the global green coffee market.</p>
+
+          <div class="origins-list">
+            <div class="origin-row">
+              <span class="origin-name">Ethiopia</span>
+              <div class="origin-tags">
+                <span class="tag tag-gold">Arabica</span>
+                <span class="tag tag-green">Washed · Natural</span>
+                <span class="tag tag-burg">Specialty</span>
+              </div>
+            </div>
+            <div class="origin-row">
+              <span class="origin-name">Colombia</span>
+              <div class="origin-tags">
+                <span class="tag tag-gold">Arabica</span>
+                <span class="tag tag-green">Washed</span>
+              </div>
+            </div>
+            <div class="origin-row">
+              <span class="origin-name">Brazil</span>
+              <div class="origin-tags">
+                <span class="tag tag-gold">Arabica · Robusta</span>
+                <span class="tag tag-green">Natural · Pulped</span>
+              </div>
+            </div>
+            <div class="origin-row">
+              <span class="origin-name">Guatemala</span>
+              <div class="origin-tags">
+                <span class="tag tag-gold">Arabica</span>
+                <span class="tag tag-green">SHB EP</span>
+              </div>
+            </div>
+            <div class="origin-row">
+              <span class="origin-name">Vietnam</span>
+              <div class="origin-tags">
+                <span class="tag tag-gold">Robusta</span>
+                <span class="tag tag-green">G1 · G2</span>
+              </div>
+            </div>
+            <div class="origin-row">
+              <span class="origin-name">Peru</span>
+              <div class="origin-tags">
+                <span class="tag tag-gold">Arabica</span>
+                <span class="tag tag-burg">FT Organic</span>
+              </div>
+            </div>
+            <div class="origin-row">
+              <span class="origin-name">India</span>
+              <div class="origin-tags">
+                <span class="tag tag-gold">Arabica · Robusta</span>
+                <span class="tag tag-green">Plantation</span>
+              </div>
+            </div>
+            <div class="origin-row">
+              <span class="origin-name">Honduras</span>
+              <div class="origin-tags">
+                <span class="tag tag-gold">Arabica</span>
+                <span class="tag tag-green">SHG EP</span>
+              </div>
+            </div>
+            <div class="origin-row">
+              <span class="origin-name">Uganda</span>
+              <div class="origin-tags">
+                <span class="tag tag-gold">Robusta · Arabica</span>
+                <span class="tag tag-green">FAQ · Screen 18</span>
+              </div>
+            </div>
+            <div class="origin-row">
+              <span class="origin-name">Mexico</span>
+              <div class="origin-tags">
+                <span class="tag tag-gold">Arabica</span>
+                <span class="tag tag-green">Altura MC</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="origins-images fade-up">
+          <div class="orig-img">
+            <img src="images/landscape-ethiopia.jpg" alt="Ethiopian landscape" />
+            <span class="label">Ethiopia</span>
+          </div>
+          <div class="orig-img">
+            <img src="images/cupping-ethiopia.jpg" alt="Cupping session Ethiopia" />
+            <span class="label">Quality Control</span>
+          </div>
+          <div class="orig-img">
+            <img src="images/sorting-india.jpg" alt="Women sorting green coffee India" />
+            <span class="label">India</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TRADE DESK ────────────────────────────────────────── -->
+  <section id="trade">
+    <div class="container">
+      <p class="eyebrow fade-up">Trading Desk</p>
+      <h2 class="fade-up">Full-spectrum green coffee trading</h2>
+      <p class="subtitle fade-up">From pre-harvest forward contracting to spot availability, we structure positions that work for our counterparties on both sides of the trade.</p>
+      <div class="trade-grid">
+        <div class="trade-card fade-up">
+          <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="6" y="12" width="36" height="28" rx="2"/>
+            <path d="M16 12V8a2 2 0 012-2h12a2 2 0 012 2v4"/>
+            <path d="M24 24v8M20 28l4 4 4-4"/>
+          </svg>
+          <h3>Physical Trading</h3>
+          <p>Spot and forward contracts for green coffee across all major origins. We handle the full trade chain — contracting, logistics, documentation and financing.</p>
+          <ul>
+            <li>FOB, CIF, CFR, DDP incoterms</li>
+            <li>Origin and destination quality protocols</li>
+            <li>Bills of Lading &amp; shipping documentation</li>
+            <li>Warehouse management at major US ports</li>
+            <li>Certified and conventional lots</li>
+          </ul>
+        </div>
+        <div class="trade-card fade-up">
+          <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+            <polyline points="6,36 16,24 24,30 36,14 42,20"/>
+            <path d="M36 8h6v6"/>
+          </svg>
+          <h3>Risk Management</h3>
+          <p>Futures execution on ICE and structured pricing options to protect both buyers and sellers from volatility in the C-Market and Robusta differentials.</p>
+          <ul>
+            <li>ICE &amp; LIFFE futures execution</li>
+            <li>Fixed, floating and EFP pricing</li>
+            <li>Price-to-be-fixed contracts</li>
+            <li>Differential hedging strategies</li>
+            <li>Market advisory for roasters</li>
+          </ul>
+        </div>
+        <div class="trade-card fade-up">
+          <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="24" cy="24" r="18"/>
+            <path d="M24 14v4M24 30v4M16 24h4M28 24h4"/>
+            <circle cx="24" cy="24" r="4"/>
+          </svg>
+          <h3>Trade Finance</h3>
+          <p>Structured financing solutions bridging origin purchase through destination receipt. We work with banking partners to provide flexible payment terms across the supply chain.</p>
+          <ul>
+            <li>Pre-export finance at origin</li>
+            <li>Letter of credit facilitation</li>
+            <li>Open account for established counterparties</li>
+            <li>Inventory financing at destination</li>
+            <li>Currency risk management</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── STATS ─────────────────────────────────────────────── -->
+  <section id="stats" aria-label="Key statistics">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item fade-up">
+          <div class="stat-num" data-target="700">0</div>
+          <div class="stat-label">Thousand bags traded annually</div>
+        </div>
+        <div class="stat-item fade-up">
+          <div class="stat-num" data-target="10" data-suffix="+">0</div>
+          <div class="stat-label">Coffee origins sourced</div>
+        </div>
+        <div class="stat-item fade-up">
+          <div class="stat-num" data-target="20" data-suffix="+">0</div>
+          <div class="stat-label">Counterparty countries</div>
+        </div>
+        <div class="stat-item fade-up">
+          <div class="stat-num" data-target="11">0</div>
+          <div class="stat-label">Years operating globally</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FACES OF COFFEE ───────────────────────────────────── -->
+  <section id="faces">
+    <div class="container">
+      <p class="eyebrow fade-up">Faces of Coffee</p>
+      <h2 class="fade-up">Every cup has a story.<br/>We know the people who tell it.</h2>
+      <p class="subtitle fade-up">Coffee is grown, sorted, dried and shipped by real people in real communities. These are some of the faces behind what ends up in your cup.</p>
+
+      <div class="gallery-masonry">
+        <div class="gallery-item" onclick="openLightbox('images/hero-drying.jpg')">
+          <img src="images/hero-drying.jpg" alt="Green coffee drying at origin" />
+          <div class="overlay"><span>Origin Processing</span></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('images/portrait-africa-smile.jpg')">
+          <img src="images/portrait-africa-smile.jpg" alt="Coffee trader at origin" />
+          <div class="overlay"><span>Ethiopia</span></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('images/drying-yellow.jpg')">
+          <img src="images/drying-yellow.jpg" alt="Coffee drying on yellow tarp" />
+          <div class="overlay"><span>Drying Beds</span></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('images/cupping-ethiopia.jpg')">
+          <img src="images/cupping-ethiopia.jpg" alt="Cupping session Ethiopia" />
+          <div class="overlay"><span>Quality Control</span></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('images/portrait-warehouse-sacks.jpg')">
+          <img src="images/portrait-warehouse-sacks.jpg" alt="Warehouse manager with jute sacks" />
+          <div class="overlay"><span>Warehouse — Ethiopia</span></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('images/sorting-india.jpg')">
+          <img src="images/sorting-india.jpg" alt="Women sorting green coffee in India" />
+          <div class="overlay"><span>Sorting — India</span></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('images/landscape-ethiopia.jpg')">
+          <img src="images/landscape-ethiopia.jpg" alt="Ethiopian landscape" />
+          <div class="overlay"><span>Ethiopia</span></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('images/logistics-bags.jpg')">
+          <img src="images/logistics-bags.jpg" alt="Coffee bags at logistics hub" />
+          <div class="overlay"><span>Logistics</span></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('images/addis-cathedral.jpg')">
+          <img src="images/addis-cathedral.jpg" alt="Addis Ababa" />
+          <div class="overlay"><span>Addis Ababa</span></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('images/portrait-africa-warehouse.jpg')">
+          <img src="images/portrait-africa-warehouse.jpg" alt="Portrait in warehouse" />
+          <div class="overlay"><span>Origin Partner</span></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('images/warehouse-jute-sacks.jpg')">
+          <img src="images/warehouse-jute-sacks.jpg" alt="Jute sacks in warehouse" />
+          <div class="overlay"><span>Warehouse</span></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('images/child-origin.jpg')">
+          <img src="images/child-origin.jpg" alt="Child at coffee origin community" />
+          <div class="overlay"><span>Community — Origin</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" onclick="closeLightbox(event)">
+    <span class="close" onclick="document.getElementById('lightbox').classList.remove('open')" aria-label="Close">&times;</span>
+    <img id="lightboxImg" src="" alt="Enlarged photo" />
+  </div>
+
+  <!-- ─── ABOUT ────────────────────────────────────────────── -->
+  <section id="about">
+    <div class="container">
+      <div class="about-layout">
+        <div>
+          <p class="eyebrow fade-up">About Vidya Global</p>
+          <h2 class="fade-up">A trading house built on relationships, not just transactions.</h2>
+          <p class="fade-up">Founded in 2013, Vidya Global has grown from a single-origin specialist into a multi-origin, multi-desk commodity trading house with offices across four continents. We operate where the coffee is — at origin, in the warehouse and at the roaster's door.</p>
+          <p class="fade-up">We are not a broker. We take principal positions, manage our own risk and execute from our own book. That means accountability. Our counterparties know that when Vidya commits to a shipment, it happens.</p>
+          <p class="fade-up">The name Vidya comes from the Sanskrit word for knowledge. That is the foundation of everything we do — knowing origins, knowing markets, knowing our counterparties. Coffee trading is a knowledge business before it is anything else.</p>
+          <div class="about-quote fade-up">
+            <blockquote>"The best trades begin years before the contract is signed — in the relationships built at origin."</blockquote>
+          </div>
+        </div>
+        <div class="about-img fade-up">
+          <img src="images/coffee-cup.jpg" alt="Coffee being prepared" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── OFFICES ───────────────────────────────────────────── -->
+  <section id="offices">
+    <div class="container">
+      <p class="eyebrow fade-up">Global Presence</p>
+      <h2 class="fade-up">Where we operate</h2>
+      <div class="offices-grid">
+        <div class="office-card fade-up">
+          <div class="office-region">Global Headquarters</div>
+          <div class="office-city">London</div>
+          <div class="office-role">Trading, risk management &amp; global coordination. Principal hub for European buyer relationships and futures execution.</div>
+        </div>
+        <div class="office-card fade-up">
+          <div class="office-region">Americas</div>
+          <div class="office-city">Miami</div>
+          <div class="office-role">North and South American trade flows. US import logistics, customs clearance and key roaster &amp; manufacturer coverage.</div>
+        </div>
+        <div class="office-card fade-up">
+          <div class="office-region">East Africa</div>
+          <div class="office-city">Addis Ababa</div>
+          <div class="office-role">Ethiopian origin sourcing, ECX coordination, and East Africa operations covering Uganda, Kenya and Rwanda.</div>
+        </div>
+        <div class="office-card fade-up">
+          <div class="office-region">Asia-Pacific</div>
+          <div class="office-city">Ho Chi Minh</div>
+          <div class="office-role">Vietnam, Indonesia and Asia-Pacific Robusta sourcing. Regional buyer coverage across South and Southeast Asia.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ───────────────────────────────────────────── -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <p class="eyebrow fade-up">Get in Touch</p>
+          <h2 class="fade-up">Start a conversation.</h2>
+          <p class="subtitle fade-up">Whether you are looking to buy, sell, or explore a partnership — we are easy to reach. Our trading desk is active across time zones.</p>
+          <div class="contact-channels">
+            <div class="contact-item fade-up">
+              <span class="role">Operations &amp; Logistics</span>
+              <a href="mailto:rim@vidyaglobal.coffee">rim@vidyaglobal.coffee</a>
+            </div>
+            <div class="contact-item fade-up">
+              <span class="role">Traffic Desk</span>
+              <a href="mailto:traffic@vidyaglobal.coffee">traffic@vidyaglobal.coffee</a>
+            </div>
+            <div class="contact-item fade-up">
+              <span class="role">Operations — East Africa</span>
+              <a href="mailto:eleni.mulugeta@vidyaglobal.coffee">eleni.mulugeta@vidyaglobal.coffee</a>
+            </div>
+            <div class="contact-item fade-up">
+              <span class="role">US Desk</span>
+              <a href="mailto:usa@vidyaglobal.coffee">usa@vidyaglobal.coffee</a>
+            </div>
+            <div class="contact-item fade-up">
+              <span class="role">General Operations</span>
+              <a href="mailto:carmen@vidyaglobal.coffee">carmen@vidyaglobal.coffee</a>
+            </div>
+          </div>
+        </div>
+        <div>
+          <form class="contact-form fade-up" onsubmit="handleForm(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">First Name</label>
+                <input type="text" id="fname" placeholder="Thomas" required />
+              </div>
+              <div class="form-group">
+                <label for="lname">Last Name</label>
+                <input type="text" id="lname" placeholder="Raad" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="you@company.com" required />
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <select id="subject">
+                <option value="">Select enquiry type</option>
+                <option>Buying green coffee</option>
+                <option>Selling / Origin supply</option>
+                <option>Trade finance</option>
+                <option>Partnership / General</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" placeholder="Tell us about your requirements — origin, grade, volume, timing..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-gold">
+              Send Message
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────────────────────── -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo-mark">Vidya<span>Global</span></div>
+          <p>A global green coffee commodity trader connecting producing origins to consuming markets with precision, transparency and deep origin relationships.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#pillars">Our Approach</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#offices">Global Offices</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Trading</h4>
+          <ul>
+            <li><a href="#trade">Physical Trading</a></li>
+            <li><a href="#trade">Risk Management</a></li>
+            <li><a href="#trade">Trade Finance</a></li>
+            <li><a href="#origins">Origins</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:usa@vidyaglobal.coffee">US Desk</a></li>
+            <li><a href="mailto:traffic@vidyaglobal.coffee">Traffic Desk</a></li>
+            <li><a href="mailto:rim@vidyaglobal.coffee">Operations</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Vidya Global. All rights reserved.</p>
+        <div class="legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── SCRIPTS ───────────────────────────────────────────── -->
+  <script>
+    // Nav scroll behavior
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // Hero parallax
+    const heroImg = document.getElementById('heroImg');
+    heroImg.addEventListener('load', () => heroImg.classList.add('loaded'));
+    if (heroImg.complete) heroImg.classList.add('loaded');
+
+    // IntersectionObserver for scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up, .origin-row').forEach(el => observer.observe(el));
+
+    // Stat counter animation
+    function animateCounter(el) {
+      const target = parseInt(el.dataset.target, 10);
+      const suffix = el.dataset.suffix || '';
+      const duration = 1800;
+      const start = performance.now();
+      function update(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(eased * target) + suffix;
+        if (progress < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    }
+
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          statsObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('[data-target]').forEach(el => statsObserver.observe(el));
+
+    // Lightbox
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox(e) {
+      if (e.target === document.getElementById('lightbox')) {
+        document.getElementById('lightbox').classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.getElementById('lightbox').classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+
+    // Form
+    function handleForm(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type=submit]');
+      btn.textContent = 'Message Sent ✓';
+      btn.style.background = 'var(--green)';
+      btn.style.color = 'var(--cream)';
+      btn.disabled = true;
+    }
+  </script>
+</body>
+</html>
